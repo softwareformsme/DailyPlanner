@@ -1,0 +1,6 @@
+{
+  "name": "KaryaDesk",
+  "description": "Mobile-first personal practice and business manager for CA, Legal, and Software work — tasks, deadlines, receivables, payables, bills, prospects, follow-ups, and 1-click WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
