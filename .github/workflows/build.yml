@@ -27,7 +27,7 @@ jobs:
         run: |
           if [ -f "package.json" ]; then
             npm install --legacy-peer-deps
-            npm run build || true
+            npm run build
           fi
 
           # Determine web directory (dist, build, or current folder)
@@ -45,12 +45,21 @@ jobs:
             WEB_DIR="www"
           fi
 
-          # Initialize Capacitor if not present
+          # Initialize Capacitor with JSON config to avoid TS config error
           if [ ! -f "package.json" ]; then
             npm init -y
           fi
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-          npx cap init "DailyPlanner" "com.softwareformsme.dailyplanner" --web-dir="$WEB_DIR"
+          
+          rm -f capacitor.config.ts
+          cat << EOF > capacitor.config.json
+          {
+            "appId": "com.softwareformsme.dailyplanner",
+            "appName": "DailyPlanner",
+            "webDir": "$WEB_DIR"
+          }
+          EOF
+
           npx cap add android
 
           # Build Debug APK
